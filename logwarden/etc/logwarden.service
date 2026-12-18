@@ -1,0 +1,26 @@
+[Unit]
+Description=logwarden - authentication log monitor and responder
+Documentation=man:logwarden(1)
+After=network.target nftables.service systemd-journald.service
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/logwarden run
+Restart=on-failure
+RestartSec=5
+# needs root for journald auth logs and nftables; everything else is locked down
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=/var/lib/logwarden /var/log/logwarden
+StateDirectory=logwarden
+LogsDirectory=logwarden
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH CAP_SYSLOG
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

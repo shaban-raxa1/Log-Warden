@@ -1,0 +1,86 @@
+# /etc/logwarden/logwarden.toml
+# Anything left out falls back to the built-in default.
+# Check your changes with:  sudo logwarden check
+
+state_file = "/var/lib/logwarden/state.json"
+
+[source]
+# auto: use /var/log/auth.log or /var/log/secure if it is being written to,
+#       otherwise journald (Kali and Parrot use journald only unless rsyslog is installed)
+type = "auto"            # auto | file | journald
+files = ["/var/log/auth.log", "/var/log/secure"]
+
+# ---------------------------------------------------------------- rules
+# severity: info | low | medium | high | critical
+# window is in seconds. ban = true lets the rule trigger an nftables ban
+# (only if [ban] enabled = true below).
+
+[rules.ssh_brute_force]
+enabled = true
+severity = "high"
+threshold = 5            # failed logins from one IP...
+window = 300             # ...within this many seconds
+ban = true
+
+[rules.ssh_user_spray]
+enabled = true
+severity = "high"
+threshold = 4            # distinct usernames tried from one IP
+window = 600
+ban = true
+
+[rules.ssh_success_after_failures]
+enabled = true
+severity = "critical"
+threshold = 3            # failures from the same IP before a successful login
+window = 900
+
+[rules.ssh_root_login]
+enabled = true
+severity = "high"
+
+[rules.ssh_new_source]
+enabled = true
+severity = "medium"
+learning_days = 7        # quietly learn normal source IPs per user first
+
+[rules.sudo_failures]
+enabled = true
+severity = "medium"
+threshold = 3
+window = 300
+
+[rules.sudo_shell]
+enabled = true
+severity = "low"         # sudo bash / sudo su / pty spawns. Raise on servers.
+
+[rules.user_created]
+enabled = true
+severity = "medium"
+
+[rules.privileged_group_add]
+enabled = true
+severity = "high"
+groups = ["sudo", "wheel", "adm", "root", "docker", "lxd", "disk", "shadow"]
+
+[rules.root_password_change]
+enabled = true
+severity = "medium"
+
+# ---------------------------------------------------------------- bans
+[ban]
+enabled = false          # set true, or run with --ban
+duration = "1h"          # 30m, 12h, 7d ... "0" = permanent
+# never banned: add your admin workstation, VPN range and monitoring hosts
+allowlist = ["127.0.0.0/8", "::1"]
+
+# ---------------------------------------------------------------- outputs
+[output]
+min_severity = "medium"
+cooldown = 600           # seconds before the same alert (rule + IP/user) can fire again
+console = true
+jsonl = "/var/log/logwarden/alerts.jsonl"
+syslog = true
+notify = false           # desktop notification via notify-send (when run in your desktop session)
+webhook = ""             # e.g. a Slack/Discord/Teams incoming webhook URL
+webhook_format = "slack" # slack | discord | teams | raw

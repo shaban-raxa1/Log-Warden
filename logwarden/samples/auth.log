@@ -1,0 +1,26 @@
+Dec 16 02:10:01 kali sshd[4101]: Failed password for root from 203.0.113.9 port 50122 ssh2
+Dec 16 02:10:04 kali sshd[4101]: Failed password for root from 203.0.113.9 port 50122 ssh2
+Dec 16 02:10:07 kali sshd[4103]: Failed password for admin from 203.0.113.9 port 50130 ssh2
+Dec 16 02:10:10 kali sshd[4103]: Failed password for admin from 203.0.113.9 port 50130 ssh2
+Dec 16 02:10:13 kali sshd[4105]: Failed password for deploy from 203.0.113.9 port 50138 ssh2
+Dec 16 02:10:16 kali sshd[4107]: Failed password for deploy from 203.0.113.9 port 50140 ssh2
+Dec 16 02:10:19 kali sshd[4107]: Failed password for deploy from 203.0.113.9 port 50140 ssh2
+Dec 16 02:10:40 kali sshd[4111]: Accepted password for deploy from 203.0.113.9 port 50160 ssh2
+Dec 16 02:10:40 kali sshd[4111]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+Dec 16 02:11:30 kali sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+Dec 16 02:11:30 kali sudo: pam_unix(sudo:session): session opened for user root(uid=0) by deploy(uid=1001)
+Dec 16 02:12:05 kali useradd[4180]: new user: name=sysupdate, UID=1002, GID=1002, home=/home/sysupdate, shell=/bin/bash, from=/dev/pts/1
+Dec 16 02:12:06 kali usermod[4185]: add 'sysupdate' to group 'sudo'
+Dec 16 02:12:06 kali usermod[4185]: add 'sysupdate' to shadow group 'sudo'
+Dec 16 02:12:30 kali passwd[4190]: pam_unix(passwd:chauthtok): password changed for root
+2026-12-16T03:00:01+05:00 kali sshd[5001]: Invalid user oracle from 198.51.100.20 port 41000
+2026-12-16T03:00:01+05:00 kali sshd[5001]: Failed password for invalid user oracle from 198.51.100.20 port 41000 ssh2
+2026-12-16T03:00:05+05:00 kali sshd[5003]: Invalid user postgres from 198.51.100.20 port 41004
+2026-12-16T03:00:05+05:00 kali sshd[5003]: Failed password for invalid user postgres from 198.51.100.20 port 41004 ssh2
+2026-12-16T03:00:09+05:00 kali sshd[5005]: Invalid user ubuntu from 198.51.100.20 port 41008
+2026-12-16T03:00:13+05:00 kali sshd[5007]: Invalid user test from 198.51.100.20 port 41012
+2026-12-16T03:00:17+05:00 kali sshd[5009]: Invalid user git from 198.51.100.20 port 41016
+2026-12-16T04:15:22+0500 kali sshd-session[5100]: Accepted publickey for root from 192.0.2.44 port 52200 ssh2: ED25519 SHA256:abc
+2026-12-16T04:20:00+05:00 kali sudo:     kali : 3 incorrect password attempts ; TTY=pts/2 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-16T04:25:00+05:00 kali sshd[5200]: Accepted publickey for kali from 10.0.0.5 port 52210 ssh2
+2026-12-16T04:26:00+05:00 kali CRON[5210]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)

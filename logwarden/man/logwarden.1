@@ -1,0 +1,82 @@
+.TH LOGWARDEN 1 "December 2026" "logwarden 1.1.0" "System Administration"
+.SH NAME
+logwarden \- real\-time authentication log monitor and responder
+.SH SYNOPSIS
+.B logwarden run
+[\fB\-c\fR \fICONFIG\fR] [\fB\-f\fR \fIFILE\fR | \fB\-\-journald\fR] [\fB\-\-ban\fR] [\fB\-\-dry\-run\fR]
+.br
+.B logwarden replay
+\fIFILE\fR... [\fB\-\-year\fR \fIYYYY\fR] [\fB\-\-format text\fR|\fBjson\fR] [\fB\-\-show\-bans\fR]
+.br
+.B logwarden
+\fBcheck\fR [\fB\-\-test\-alert\fR] | \fBbans\fR | \fBban\fR \fIIP\fR... | \fBunban\fR \fIIP\fR... | \fBnft setup\fR|\fBteardown\fR
+.SH DESCRIPTION
+.B logwarden
+reads sshd, sudo, su and account\-management events from journald or
+\fI/var/log/auth.log\fR and raises alerts. It can ban offending addresses with
+nftables, in its own table \fBinet logwarden\fR, without touching existing rules.
+.SH DETECTIONS
+.TP
+.B ssh_brute_force
+Many failed SSH logins from one address in a time window.
+.TP
+.B ssh_user_spray
+Many different usernames tried from one address.
+.TP
+.B ssh_success_after_failures
+A successful login from an address that just failed several times.
+.TP
+.B ssh_root_login
+Direct root login over SSH.
+.TP
+.B ssh_new_source
+A user logs in from an address not seen before (after a learning period).
+.TP
+.B sudo_failures, sudo_shell
+Repeated sudo authentication failures; root shells opened with sudo.
+.TP
+.B user_created, privileged_group_add, root_password_change
+New accounts, additions to sudo/wheel/adm/docker/lxd and similar groups, root password changes.
+.SH COMMANDS
+.TP
+.B run
+Monitor live logs in the foreground. Use the systemd unit to run it as a service.
+.TP
+.B replay
+Analyse existing log files (plain or .gz, syslog or journalctl short\-iso format). Exit status 1 if alerts were raised.
+.TP
+.B check
+Validate the configuration and show source, rules and outputs. \fB\-\-test\-alert\fR sends a test alert.
+.TP
+.B bans, ban, unban
+List, add or remove nftables bans.
+.TP
+.B nft setup, nft teardown
+Create or delete the nftables table.
+.SH FILES
+.TP
+.I /etc/logwarden/logwarden.toml
+Configuration. Missing keys use built\-in defaults.
+.TP
+.I /var/lib/logwarden/state.json
+Learned login sources per user.
+.TP
+.I /var/log/logwarden/alerts.jsonl
+Alerts, one JSON object per line.
+.TP
+.I /usr/lib/systemd/system/logwarden.service
+Service unit.
+.SH EXAMPLES
+.nf
+sudo logwarden check
+sudo logwarden run \-\-ban \-\-dry\-run
+sudo systemctl enable \-\-now logwarden
+sudo logwarden replay /var/log/auth.log* \-\-show\-bans
+journalctl \-o short\-iso SYSLOG_FACILITY=10 \-\-since yesterday | logwarden replay \-
+sudo logwarden unban 203.0.113.9
+.fi
+.SH SEE ALSO
+.BR nft (8),
+.BR journalctl (1),
+.BR netdelta (1),
+.BR webposture (1)
